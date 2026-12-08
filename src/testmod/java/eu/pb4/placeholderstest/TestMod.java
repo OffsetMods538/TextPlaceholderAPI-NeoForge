@@ -1,6 +1,5 @@
 package eu.pb4.placeholderstest;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.serialization.JsonOps;
@@ -17,6 +16,9 @@ import eu.pb4.placeholders.api.parsers.TagLikeParser;
 import eu.pb4.placeholders.api.parsers.TagParser;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.ComponentArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -119,7 +121,7 @@ public class TestMod {
         return 0;
     }
 
-    private static String toJsonString(Component text, RegistryAccess registryManager) {
+    private static String toJsonString(Component text, HolderLookup.Provider registryManager) {
         return ComponentSerialization.CODEC.encodeStart(registryManager.createSerializationContext(JsonOps.INSTANCE), text).getOrThrow().toString();
     }
 
@@ -172,7 +174,7 @@ public class TestMod {
                     .simplifiedTextFormat()
                     .build()
                     .parseComponent(form, ServerPlaceholderContext.of(player).asParserContext());
-            player.sendSystemMessage(Component.literal(toJsonString(text2, context.getSource().registryAccess())), false);
+            player.sendSystemMessage(Component.literal(toJsonString(text2, context.getSource().holderLookups())), false);
             player.sendSystemMessage(text2, false);
         } catch (Exception e) {
             e.printStackTrace();
@@ -212,7 +214,7 @@ public class TestMod {
     private static int test8(CommandContext<CommandSourceStack> context) {
         try {
             var parser = NodeParser.builder().quickText().serverPlaceholders().build();
-            context.getSource().sendSystemMessage(parser.parseComponent(StringArgumentType.getString(context, "component"), ServerPlaceholderContext.of(context.getSource()).asParserContext()));
+            context.getSource().sendSystemMessage(parser.parseComponent(StringArgument.getString(context, "component"), ServerPlaceholderContext.of(context.getSource()).asParserContext()));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -238,25 +240,25 @@ public class TestMod {
                     literal("test").then(argument("component", ComponentArgument.textComponent(registryAccess)).executes(TestMod::test))
             );*/
             dispatcher.register(
-                    literal("argtest").then(argument("arg", StringArgumentType.greedyString()).executes(TestMod::argTest))
+                    literal("argtest").then(argument("arg", StringArgument.greedyString()).executes(TestMod::argTest))
             );
 
 
 
             dispatcher.register(
-                    literal("test3").then(argument("component", StringArgumentType.greedyString()).executes(TestMod::test3))
+                    literal("test3").then(argument("component", StringArgument.greedyString()).executes(TestMod::test3))
             );
 
             dispatcher.register(
-                    literal("perm").then(argument("component", StringArgumentType.greedyString()).executes(TestMod::perf))
+                    literal("perm").then(argument("component", StringArgument.greedyString()).executes(TestMod::perf))
             );
             
             dispatcher.register(
-                    literal("test5").then(argument("component", StringArgumentType.greedyString()).executes(TestMod::test5))
+                    literal("test5").then(argument("component", StringArgument.greedyString()).executes(TestMod::test5))
             );
 
             dispatcher.register(
-                    literal("test6ohno").then(argument("component", StringArgumentType.greedyString()).executes(TestMod::test6x))
+                    literal("test6ohno").then(argument("component", StringArgument.greedyString()).executes(TestMod::test6x))
             );
 
             dispatcher.register(
@@ -264,11 +266,11 @@ public class TestMod {
             );
 
             dispatcher.register(
-                    literal("test8").then(argument("component", StringArgumentType.greedyString()).executes(TestMod::test8))
+                    literal("test8").then(argument("component", StringArgument.greedyString()).executes(TestMod::test8))
             );
 
             dispatcher.register(
-                    literal("markqt").then(argument("component", StringArgumentType.greedyString()).executes(TestMod::markqt))
+                    literal("markqt").then(argument("component", StringArgument.greedyString()).executes(TestMod::markqt))
             );
 
         });
