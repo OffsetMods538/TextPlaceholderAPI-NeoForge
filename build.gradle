@@ -166,7 +166,7 @@ modrinth {
 	// Main properties
 	token = System.getenv("MODRINTH_TOKEN")
 	projectId = rootProject.mod_id
-	gameVersions = outlet.mcVersions()
+	gameVersions = /* outlet.mcVersions() */ "26.4" // TODO: this is stupid but idgafam and i want it to just fucking work
 	loaders = ["neoforge"]
 
 
