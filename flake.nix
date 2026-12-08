@@ -40,6 +40,9 @@
             libxext
             libxrandr
             libxxf86vm
+            libxkbcommon
+            wayland
+            libdecor
 
             vulkan-loader # VulkanMod's lwjgl
             shaderc

@@ -21,7 +21,7 @@ import java.util.List;
 public class ClientTestMod {
     public ClientTestMod(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(RegisterGuiLayersEvent.class, event -> {
-            event.registerAboveAll(Identifier.fromNamespaceAndPath("test", "placeholders"), (graphics, deltaTracker) -> {
+            event.registerAboveAll(Identifier.fromNamespaceAndPath("test", "placeholders"), graphics -> {
                 var parsed = NodeParser.builder().clientPlaceholders().quickText().build().parseComponent(
                         """
                                 <rb>Hello world!</>
